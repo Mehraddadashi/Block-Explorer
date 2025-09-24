@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZenChain Block Explorer</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f2f5;
+        color: #333;
+        text-align: center;
+    }
+    header {
+        background-color: #00e676;
+        color: #fff;
+        padding: 40px 20px;
+    }
+    header img {
+        width: 100px;
+        margin-bottom: 20px;
+    }
+    header h1 {
+        margin: 10px 0;
+        font-size: 2.5rem;
+    }
+    header p {
+        font-size: 1.2rem;
+    }
+    section {
+        margin: 40px auto;
+        max-width: 700px;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    input, button {
+        padding: 10px 15px;
+        margin: 10px 0;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        width: 80%;
+    }
+    button {
+        background-color: #00e676;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #00c853;
+    }
+    pre {
+        text-align: left;
+        background-color: #1a1a1a;
+        color: #00e676;
+        padding: 20px;
+        border-radius: 10px;
+        overflow-x: auto;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="ZenChain Logo">
+    <h1>ZenChain Block Explorer</h1>
+    <p>Search by block number or transaction hash</p>
+</header>
+
+<section>
+    <h2>Search</h2>
+    <input type="text" id="searchInput" placeholder="Enter block number or transaction hash">
+    <button onclick="search()">Search</button>
+    <pre id="result"></pre>
+</section>
+
+<script>
+    // Example SDK / RPC client (replace with actual ZenChain SDK)
+    class ZenChainClient {
+        async getBlock(blockNumber) {
+            // Simulate fetching block data
+            return {
+                number: blockNumber,
+                hash: "0x" + Math.random().toString(16).substring(2, 12),
+                transactions: [
+                    { hash: "0xabc123", from: "0x111", to: "0x222", amount: "10 ZEN" },
+                    { hash: "0xdef456", from: "0x333", to: "0x444", amount: "5 ZEN" }
+                ]
+            };
+        }
+
+        async getTransaction(txHash) {
+            // Simulate fetching transaction data
+            return {
+                hash: txHash,
+                from: "0x111",
+                to: "0x222",
+                amount: "10 ZEN",
+                blockNumber: 12345,
+                timestamp: new Date().toISOString()
+            };
+        }
+    }
+
+    const client = new ZenChainClient();
+
+    async function search() {
+        const input = document.getElementById('searchInput').value.trim();
+        if(!input) return alert("Please enter a block number or transaction hash");
+
+        let resultArea = document.getElementById('result');
+        if(/^\d+$/.test(input)) {
+            // input is a number -> block
+            const block = await client.getBlock(Number(input));
+            resultArea.innerText = JSON.stringify(block, null, 2);
+        } else {
+            // input is hash -> transaction
+            const tx = await client.getTransaction(input);
+            resultArea.innerText = JSON.stringify(tx, null, 2);
+        }
+    }
+</script>
+
+</body>
+</html>
